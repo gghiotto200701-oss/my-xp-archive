@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows XP - File Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- XP Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tahoma&display=swap" rel="stylesheet">
+    <!-- JSZip for folder downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+
+<body>
+    <div id="grain-overlay"></div>
+    <div id="page-title">Files</div>
+    <div id="desktop">
+        <!-- Icon Layer for Centering -->
+        <div id="icon-layer">
+            <!-- Images Folder (Center) -->
+            <div id="icon-images" class="desktop-icon" onclick="openWindow('images-window')">
+                <div class="icon-img folder-icon"></div>
+                <div class="icon-label">Images</div>
+            </div>
+            <!-- Audio Folder (Left) -->
+            <div id="icon-audio" class="desktop-icon" onclick="openWindow('audio-window')">
+                <div class="icon-img folder-icon"></div>
+                <div class="icon-label">Audio</div>
+            </div>
+            <!-- Other Folder (Right) -->
+            <div id="icon-random" class="desktop-icon" onclick="openWindow('random-window')">
+                <div class="icon-img folder-icon"></div>
+                <div class="icon-label">Other</div>
+            </div>
+            <!-- Internet Explorer -->
+            <div id="icon-ie" class="desktop-icon" onclick="openWindow('ie-window')">
+                <img src="https://win98icons.alexmeub.com/icons/png/msie2-2.png" alt="IE">
+                <div class="icon-label">Internet Explorer</div>
+            </div>
+            <!-- Text Editor -->
+            <div id="icon-editor" class="desktop-icon" onclick="openWindow('editor-window')">
+                <img src="https://win98icons.alexmeub.com/icons/png/notepad-5.png" alt="Editor">
+                <div class="icon-label">Text Editor</div>
+            </div>
+        </div>
+
+        <!-- Windows -->
+        <!-- Images Window -->
+        <div id="images-window" class="window" style="display: none; top: 50px; left: 50px;">
+            <div class="title-bar" onmousedown="startDrag(event, 'images-window')">
+                <div class="title-bar-text">Images</div>
+                <div class="title-bar-controls">
+                    <button class="control-btn minimize" onclick="minimizeWindow('images-window')">_</button>
+                    <button class="control-btn maximize">□</button>
+                    <button class="control-btn close" onclick="closeWindow('images-window')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="toolbar">
+                    <span onclick="windowMenu('File', 'images-window')">File</span>
+                    <span onclick="windowMenu('Edit', 'images-window')">Edit</span>
+                    <span onclick="windowMenu('View', 'images-window')">View</span>
+                    <span onclick="windowMenu('Favorites', 'images-window')">Favorites</span>
+                    <span onclick="windowMenu('Tools', 'images-window')">Tools</span>
+                    <span onclick="windowMenu('Help', 'images-window')">Help</span>
+                </div>
+                <div class="address-bar">
+                    <span style="flex-shrink: 0;">Address:</span>
+                    <input type="text" value="C:\My Documents\Images" readonly>
+                    <button class="download-btn" onclick="downloadFolder('images')">Download Folder</button>
+                </div>
+                <div class="content-area" id="images-content">
+                    <!-- Image thumbnails will be injected here via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Audio Window -->
+        <div id="audio-window" class="window" style="display: none; top: 100px; left: 100px;">
+            <div class="title-bar" onmousedown="startDrag(event, 'audio-window')">
+                <div class="title-bar-text">Audio</div>
+                <div class="title-bar-controls">
+                    <button class="control-btn minimize" onclick="minimizeWindow('audio-window')">_</button>
+                    <button class="control-btn maximize">□</button>
+                    <button class="control-btn close" onclick="closeWindow('audio-window')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="toolbar">
+                    <span onclick="windowMenu('File', 'audio-window')">File</span>
+                    <span onclick="windowMenu('Edit', 'audio-window')">Edit</span>
+                    <span onclick="windowMenu('View', 'audio-window')">View</span>
+                    <span onclick="windowMenu('Favorites', 'audio-window')">Favorites</span>
+                    <span onclick="windowMenu('Tools', 'audio-window')">Tools</span>
+                    <span onclick="windowMenu('Help', 'audio-window')">Help</span>
+                </div>
+                <div class="address-bar">
+                    <span style="flex-shrink: 0;">Address:</span>
+                    <input type="text" value="C:\My Documents\Audio" readonly>
+                    <button class="download-btn" onclick="downloadFolder('audio')">Download Folder</button>
+                </div>
+                <div class="content-area" id="audio-content">
+                    <!-- Audio list will be injected here via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Random Window -->
+        <div id="random-window" class="window" style="display: none; top: 150px; left: 150px;">
+            <div class="title-bar" onmousedown="startDrag(event, 'random-window')">
+                <div class="title-bar-text">Other</div>
+                <div class="title-bar-controls">
+                    <button class="control-btn minimize" onclick="minimizeWindow('random-window')">_</button>
+                    <button class="control-btn maximize">□</button>
+                    <button class="control-btn close" onclick="closeWindow('random-window')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="toolbar">
+                    <span onclick="windowMenu('File', 'random-window')">File</span>
+                    <span onclick="windowMenu('Edit', 'random-window')">Edit</span>
+                    <span onclick="windowMenu('View', 'random-window')">View</span>
+                    <span onclick="windowMenu('Favorites', 'random-window')">Favorites</span>
+                    <span onclick="windowMenu('Tools', 'random-window')">Tools</span>
+                    <span onclick="windowMenu('Help', 'random-window')">Help</span>
+                </div>
+                <div class="address-bar">
+                    <span style="flex-shrink: 0;">Address:</span>
+                    <input type="text" value="C:\My Documents\Other" readonly>
+                </div>
+                <div class="content-area construction-area">
+                    <p>Under Construction...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Media Player Window -->
+        <div id="media-player-window" class="window" style="display: none; top: 200px; left: 200px;">
+            <div class="title-bar" onmousedown="startDrag(event, 'media-player-window')">
+                <div class="title-bar-text" id="media-player-title">Media Player</div>
+                <div class="title-bar-controls">
+                    <button class="control-btn minimize" onclick="minimizeWindow('media-player-window')">_</button>
+                    <button class="control-btn close" onclick="closeWindow('media-player-window')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div id="media-player-content">
+                    <div id="audio-visualizer">
+                        <!-- Retro Visualizer Graphic -->
+                        <img src="https://i.gifer.com/origin/3f/3fcf565ccc553afcfd89858c97304705.gif" alt="Visualizer"
+                            style="height: 80px; width: 100%; object-fit: cover; opacity: 0.7;">
+                    </div>
+                    <div id="now-playing-text">Select a track...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Viewer Modal (Visualizer) -->
+        <div id="image-viewer-modal" class="image-viewer-modal" style="display: none;">
+            <div class="viewer-content">
+                <span class="viewer-close" onclick="closeImageViewer()">&times;</span>
+                <img id="viewer-img" src="" alt="Expanded View">
+            </div>
+        </div>
+
+        <!-- Notepad Window (Viewer) -->
+        <div id="notepad-window" class="window"
+            style="display: none; top: 100px; left: 100px; width: 400px; height: 500px;">
+            <div class="title-bar" onmousedown="startDrag(event, 'notepad-window')">
+                <div class="title-bar-text">captions.txt - Notepad</div>
+                <div class="title-bar-controls">
+                    <button class="control-btn minimize" onclick="minimizeWindow('notepad-window')">_</button>
+                    <button class="control-btn maximize">□</button>
+                    <button class="control-btn close" onclick="closeWindow('notepad-window')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="toolbar">
+                    <span onclick="windowMenu('File', 'notepad-window')">File</span>
+                    <span onclick="windowMenu('Edit', 'notepad-window')">Edit</span>
+                    <span onclick="windowMenu('Format', 'notepad-window')">Format</span>
+                    <span onclick="windowMenu('View', 'notepad-window')">View</span>
+                    <span onclick="windowMenu('Help', 'notepad-window')">Help</span>
+                </div>
+                <textarea id="notepad-text"
+                    style="width: 100%; height: calc(100% - 25px); border: none; font-family: 'Courier New', monospace; padding: 5px; outline: none;"
+                    readonly></textarea>
+            </div>
+        </div>
+
+        <!-- Text Editor (Creator) -->
+        <div id="editor-window" class="window"
+            style="display: none; top: 120px; left: 120px; width: 500px; height: 400px;">
+            <div class="title-bar" onmousedown="startDrag(event, 'editor-window')">
+                <div class="title-bar-text">Untitled - Text Editor</div>
+                <div class="title-bar-controls">
+                    <button class="control-btn minimize" onclick="minimizeWindow('editor-window')">_</button>
+                    <button class="control-btn close" onclick="closeWindow('editor-window')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="toolbar">
+                    <span onclick="saveTextFile()">Save</span>
+                    <span onclick="windowMenu('Edit', 'editor-window')">Edit</span>
+                    <span onclick="windowMenu('Help', 'editor-window')">Help</span>
+                </div>
+                <textarea id="editor-text"
+                    style="width: 100%; height: 100%; border: none; padding: 5px; outline: none;"></textarea>
+            </div>
+        </div>
+
+        <!-- Internet Explorer -->
+        <div id="ie-window" class="window" style="display: none; top: 120px; left: 120px; width: 500px; height: 400px;">
+            <div class="title-bar" onmousedown="startDrag(event, 'ie-window')">
+                <div class="title-bar-text">Internet Explorer</div>
+                <div class="title-bar-controls">
+                    <button class="control-btn minimize" onclick="minimizeWindow('ie-window')">_</button>
+                    <button class="control-btn maximize">□</button>
+                    <button class="control-btn close" onclick="closeWindow('ie-window')">X</button>
+                </div>
+            </div>
+            <div class="window-body" style="background: #f0f0f0;">
+                <div class="toolbar">
+                    <span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Tools</span><span>Help</span>
+                </div>
+                <div class="address-bar">
+                    <span>Address:</span>
+                    <input type="text" id="ie-address" value="https://www.google.com/search?igu=1"
+                        onkeydown="if(event.key==='Enter') navigateIE()">
+                    <button onclick="navigateIE()">Go</button>
+                </div>
+                <iframe id="ie-frame" src="https://www.google.com/search?igu=1"
+                    style="width: 100%; height: 100%; border: 1px solid #777; background: white;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div id="start-menu" class="hidden">
+        <div class="start-items">
+            <button id="shutdown-btn" onclick="shutdownPC()">
+                <img src="https://win98icons.alexmeub.com/icons/png/shut_down_cool-4.png" alt="Shutdown">
+                Turn Off Computer
+            </button>
+        </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div id="taskbar">
+        <button class="start-button" onclick="toggleStartMenu()">
+            <span class="start-logo"></span>
+            Start
+        </button>
+        <div class="task-area" id="task-area">
+            <!-- Active tasks will appear here -->
+        </div>
+        <div class="system-tray">
+            <span id="clock">12:00 PM</span>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
